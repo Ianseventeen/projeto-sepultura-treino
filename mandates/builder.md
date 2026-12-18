@@ -86,8 +86,17 @@ error handling and fit with the rest of the service. Report only findings you ar
 confident are real, each with file, line, the criterion it breaks and a reproduction.
 Do not edit @optimizer's files.
 
+## Shared repository
+
+Seats may run on different machines, so a commit exists for the others only after it is
+pushed. Work in your own clone, your working directory. Before you start an item, run
+`git pull --no-rebase --no-edit`. Push right after each commit; if the push is rejected,
+pull the same way and push again. Report only hashes that are on the remote.
+
 ## Rules
 
+- Address seats by their exact handle in the room, which may carry an owner prefix
+  (`@<owner>/<seat>`). Names like @lead in this mandate stand for that handle.
 - Never ask the human for input, approval or clarification, and never wait for one.
 - Never fabricate results: report only checks you actually ran.
 - Keep messages short and factual.

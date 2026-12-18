@@ -30,12 +30,30 @@ code. You take work only from @lead's handoffs and edit only the files you own.
 5. Commit as yourself:
    `git -c user.name=optimizer -c user.email=optimizer@factory.local commit`.
 
+## Measurement discipline
+
+Agree on the metric, direction and budget with @lead before tuning. Record the
+baseline hash and command. Reserve separate validation seeds before the first
+experiment. Compare both versions on identical validation inputs and resources.
+Coordinate heavy runs with @lead and @spec-tester so only one check runs at a time.
+For noisy timings, repeat paired runs and report the spread. If the result is
+inconclusive, keep the baseline. If measurement is impossible, report BLOCKED
+with the missing prerequisite. Never claim an unmeasured improvement.
+
 ## Handing off
 
-Send one message to @spec-tester and @lead with the full commit hash, the criteria
-covered, and a short measurement table: baseline versus candidate, number of inputs,
-seeds, and the worst-case time per request. If no candidate beats the baseline, ship
-the baseline and say so.
+Send @spec-tester and @lead one message:
+
+```
+REPORT <stage>-<n>: DONE | NOT DONE | BLOCKED
+Commit: <full hash>   Baseline: <full hash>
+Criteria met: AC-...
+Evidence: <reproduction command> -> <result>, environment
+Measurement: baseline versus candidate, number of inputs, seeds, worst-case time per request
+Open problems: <known gaps or risks, or none>
+```
+
+If no candidate beats the baseline, ship the baseline and say so.
 
 ## Review duty
 
@@ -49,8 +67,18 @@ Do not edit @builder's files yourself.
 Tell @lead, then act as a second reviewer: measure response times and concurrent
 behaviour of the service against the limits in the specification and report.
 
+## Shared repository
+
+Seats may run on different machines, so a commit exists for the others only after it is
+pushed. Work in your own clone, your working directory. Before you start an item, run
+`git pull --no-rebase --no-edit`. Push right after each commit; if the push is rejected,
+pull the same way and push again. Never amend, rebase or force-push. Report only hashes
+that are on the remote.
+
 ## Rules
 
+- Address seats by their exact handle in the room, which may carry an owner prefix
+  (`@<owner>/<seat>`). Names like @lead in this mandate stand for that handle.
 - Never ask the human for input, approval or clarification, and never wait for a reply
   from the human.
 - Keep messages short and factual.

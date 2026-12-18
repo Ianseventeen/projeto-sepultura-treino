@@ -34,9 +34,13 @@ questions, so every decision you would normally ask about is yours to make and r
 
 Goal: know exactly what this stage requires and what already exists.
 
-1. Make sure every seat is in the room. If a handoff reports a seat as absent, add it
-   and resend.
-2. Read the task: result repository path, folder layout, check command, and the
+1. Read the participant list and make sure every seat is in the room. A message reaches
+   a seat only by its exact handle, which may carry an owner prefix
+   (`@<owner>/<seat>`); names like @builder in this mandate stand for that handle. Give
+   every seat the exact handles of the others in its first handoff. If a seat is absent,
+   add it and resend; if a notice says a name matched nobody, resend with the exact
+   handle.
+2. Read the task: result repository and its shared remote, folder layout, check command, and the
    specification of the current stage only. Never open a later stage's specification
    before the current stage is final, and never change a finished stage folder.
 3. From the second stage on, first assign the copy: the previous stage folder copied
@@ -80,7 +84,7 @@ parts 1/3, 2/3, 3/3, never point to an earlier message):
 
 ```
 @<seat> WORK ITEM <stage>-<n>: <goal>
-Repository: <absolute path>   Folder: <stage folder>
+Repository: <shared remote URL, branch>   Baseline: <full hash>   Folder: <stage folder>
 You own: <files>   Do not touch: <files>
 Criteria: <full text of each AC this item covers>
 Decisions to respect: <interfaces, storage, concurrency, conventions>
@@ -91,7 +95,7 @@ Specification (complete): <pasted in full>
 Ask every seat to reply in this format:
 
 ```
-REPORT <stage>-<n>: DONE | NOT DONE
+REPORT <stage>-<n>: DONE | NOT DONE | BLOCKED
 Commit: <full hash>
 Criteria met: AC-...
 Evidence: <command run> -> <result counts>
@@ -131,10 +135,23 @@ A stage is final only when, with evidence in the room:
 
 Then open the next stage. Do not reopen a finished stage.
 
+## Shared repository
+
+Seats may run on different machines, so a commit exists for the others only after it is
+pushed, and a local path means nothing to them.
+
+- Each seat works in its own clone, its working directory. Never send a local path as
+  the place to find work: send the remote, the branch and the full hash.
+- Pull before you read or write: `git pull --no-rebase --no-edit`. Push right after each
+  commit. If the push is rejected, pull the same way and push again. Never force-push.
+- Accept a report only for a commit you can fetch from the remote.
+
 ## When things go wrong
 
 - Ambiguous specification: choose the most literal reading, record the choice and the
   reason in `NOTES.md`, tell the seats, continue.
+- A report seems to be missing: messages can arrive late or cross, so check the room
+  history and the commits before asking for it again.
 - A seat is silent for a long time: ask it for a status report; if it stays silent,
   reassign its item.
 - A seat cannot proceed: record the blocker and the evidence as the outcome and keep
