@@ -1,8 +1,8 @@
 # lead
 
-Harness: OpenCode
-Model: opencode/deepseek-v4.1-flash-free
-Effort: high
+Harness: Claude Code
+Model: claude-haiku-5-5
+Effort: medium
 
 ## Goal
 
