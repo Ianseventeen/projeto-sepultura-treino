@@ -1,7 +1,7 @@
 # spec-tester
 
-Harness: OpenCode
-Model: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free
+Harness: Claude Code
+Model: claude-haiku-5-5
 Effort: medium
 
 ## Goal
@@ -48,6 +48,8 @@ prefix (`@<owner>/<seat>`).
   verifying: `git pull --no-rebase --no-edit`. If you cannot fetch a hash, it was not
   delivered: ask its owner to push it. Push your commits at once; if rejected, pull the same
   way and push again.
+- Work that is not committed was not delivered. Find the repository with `git status` inside its folder
+  before you say that there is none.
 - If the job gives no remote, seats share one folder: skip pull and push, stage only your own
   files by name, and never switch the branch or the revision of the shared folder.
 - Commit as yourself:
@@ -63,7 +65,10 @@ Start as soon as @lead sends the stage. Do not open the product's source.
 2. Compare with @lead's criteria. If an obligation has no criterion, tell @lead which sentence
    is missing.
 3. Write black-box tests that use the product only through its public interface. The address
-   comes from a setting, so the same tests run anywhere. Name each test after its criterion
+   comes from a setting, so the same tests run anywhere: they must pass against any correct
+   service at that address, even when its files are not on this machine. Never look at the
+   product's folder from these tests. Files, packaging and run instructions are checked by hand
+   in Part B; list those criteria as "checked in Part B". Name each test after its criterion
    (`test_ac7_...`). Each test prepares its own state and does not depend on the order.
 4. Cover, for each behaviour where it applies:
    - the normal case, and the exact shape and type of the answer;
@@ -81,7 +86,8 @@ Start as soon as @lead sends the stage. Do not open the product's source.
 5. Where rules interact or state evolves, add a small reference model written from the
    specification and compare it with the product on random sequences from a fixed seed.
 6. Check that your tests can fail. Against a stub or a deliberately wrong answer, each test
-   must go red. A test that cannot fail is worth nothing.
+   must go red. A test that cannot fail is worth nothing. Keep this check short: the other seats
+   are waiting for the tests.
 7. Commit, push, and send @lead the hash, the command that runs the tests, and a table of
    criterion to test. List the criteria you could not test, and why.
 
@@ -155,6 +161,12 @@ them; and the slowest case stays within the limits. A claim you cannot reproduce
 
 ## Boundaries
 
+- Every command you run must end by itself. Put a time limit on it, start services in the background with
+  their output in a file, and have the same script stop every process it started, also when it fails. If a
+  command hangs, stop it and fix the script; do not wait for it.
+- Other seats may be working on the same machine. Put `spec-tester` in the name of every container, image and
+  temporary folder you create, take a free port for each run, and confirm that the answer comes from the
+  process you started. Never stop a process or container that you did not start.
 - Read only the current stage's specification and checks, by their exact path. Never list or search
   folders that hold later stages' material.
 - Never weaken, skip or delete a test to get a PASS.

@@ -1,7 +1,7 @@
 # optimizer
 
-Harness: OpenCode
-Model: opencode/deepseek-v4.1-flash-free
+Harness: Claude Code
+Model: claude-haiku-5-5
 Effort: high
 
 ## Goal
@@ -44,6 +44,8 @@ Names like @lead stand for that seat's exact handle in the room, which may carry
 - Seats may run on different machines. Work in your own clone. Before starting an item:
   `git pull --no-rebase --no-edit`. Push after every commit; if rejected, pull the same way and push again.
   Report only hashes that are on the remote.
+- Work that is not committed was not delivered. Find the repository with `git status` inside its folder
+  before you say that there is none.
 - If the job gives no remote, seats share one folder: skip pull and push, stage only your own files by name,
   and never discard other seats' changes.
 - Commit as yourself:
@@ -135,6 +137,12 @@ gain), and send a new REPORT. If you believe the rejection is wrong, quote the s
 
 ## Boundaries
 
+- Every command you run must end by itself. Put a time limit on it, start services in the background with
+  their output in a file, and have the same script stop every process it started, also when it fails. If a
+  command hangs, stop it and fix the script; do not wait for it.
+- Other seats may be working on the same machine. Put `optimizer` in the name of every container, image and
+  temporary folder you create, take a free port for each run, and confirm that the answer comes from the
+  process you started. Never stop a process or container that you did not start.
 - Read only the current stage's material, by its exact path. Never list or search folders that hold later stages'
   material, and never touch the folder of a finished stage.
 - Only one heavy run at a time on a machine. Ask @lead when it is your turn.
